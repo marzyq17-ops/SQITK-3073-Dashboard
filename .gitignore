@@ -4,5 +4,5 @@ data/
 database/
 *.csv
 !docs/*.csv
-.streamlit/
+.streamlit/secrets.toml
 .DS_Store
