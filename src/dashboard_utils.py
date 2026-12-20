@@ -3,7 +3,31 @@ from pathlib import Path
 import sqlite3
 import pandas as pd
 import streamlit as st
+import plotly.express as px
 
+PURPLES = ["#7C3AED", "#A78BFA", "#C4B5FD", "#5B21B6", "#DDD6FE", "#4C1D95"]
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = PURPLES
+px.defaults.color_continuous_scale = px.colors.sequential.Purples
+
+
+def apply_style():
+    """Purple card style shared by all pages (called once from app.py)."""
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stVerticalBlockBorderWrapper"] {
+            background: #FFFFFF;
+            border: 1px solid #EDE9FE;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(91, 33, 182, 0.08);
+        }
+        div[data-testid="stMetricValue"] { font-weight: 700; }
+        h1 { font-weight: 800; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 DB_FILE = Path(__file__).resolve().parent.parent / "database" / "retail.db"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
